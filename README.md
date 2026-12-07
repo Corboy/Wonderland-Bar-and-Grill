@@ -1,79 +1,38 @@
-# Golden Fork — Digital Menu & WhatsApp Ordering
+# Wonderland Bar & Grill: Digital Menu and WhatsApp Ordering
 
-A modern, high-performance digital menu and instant WhatsApp ordering platform for **Golden Fork (Swahili Cuisine)** located in Mikocheni, Dar es Salaam, Tanzania.
+A digital menu and ordering site for Wonderland Bar & Grill in Dar es Salaam. Diners can search the food and drinks menu, build a basket and prepare an order message for WhatsApp. The site does not process payment or confirm fulfillment.
 
----
+## Run locally
 
-## 🍽️ About Golden Fork
+Use Node.js 22 LTS or newer and npm. 
 
-Golden Fork brings authentic coastal Swahili culinary heritage to Dar es Salaam. Specializing in aromatic Biryanis, authentic Pilau, Coconut Fish (Samaki wa Kupaka), charcoal grilled meats, ugali platters, and fresh office lunches.
-
-- **Location**: 4 Kitambaa St, Mikocheni, Dar es Salaam, Tanzania
-- **WhatsApp Ordering**: [+255 654 120 940](https://wa.me/255654120940)
-- **Cuisine**: Authentic Swahili Cuisine
-
----
-
-## ✨ Features
-
-- **📱 Mobile-First Experience**: Optimized for seamless food discovery and rapid checkout on all devices.
-- **🍛 Comprehensive Swahili Menu**: Categorized by Popular, Rice Dishes, Chicken, Beef, Fish & Seafood, Ugali Specialties, Vegetarian & Sides, and Fresh Juices.
-- **⚡ Instant WhatsApp Checkout**: Add items to cart, enter delivery/office details, and generate a formatted WhatsApp order with a single click.
-- **🏢 Office Lunch & Catering Support**: Dedicated office delivery fields and custom request forms for group catering.
-- **🔍 Fast Live Search**: Instant filtering across all dishes, descriptions, and ingredients.
-- **🎨 Warm Gold & Charcoal Aesthetic**: Sophisticated visual branding inspired by Swahili coastal culinary culture.
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework**: React 18 + TypeScript + Vite
-- **Styling**: Tailwind CSS + Lucide Icons + Shadcn UI primitives
-- **State Management**: React Context API (`CartContext`)
-- **Animations**: CSS animations + custom intersection observer fade hooks
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js `^22.13.0 || >=24.0.0` or compatible
-- npm or bun
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Corboy/zebra-street-luxe.git golden-fork
-cd golden-fork
-
-# Install dependencies
-npm install
-
-# Run the development server
+```sh
+git clone https://github.com/Corboy/Wonderland-Bar-and-Grill.git
+cd Wonderland-Bar-and-Grill
+npm ci
 npm run dev
 ```
 
-The application will be available at `http://localhost:8080`.
+Open <http://localhost:8080>. The app uses React 18, TypeScript, Vite and Tailwind CSS. No service setup is required for the existing menu and order-draft flow.
 
-### Build & Testing
+## Where to make changes
 
-```bash
-# Typecheck
-npx tsc --noEmit
+- `src/data/wonderland-menu.ts` is the Wonderland menu. The legacy filename `src/data/golden-fork-menu.ts` re-exports it for the existing menu component.
+- `src/config/business.ts` contains the address, hours and WhatsApp destination. Keep public contact metadata in `index.html` aligned.
+- `src/contexts/CartContext.tsx` manages the basket; `src/components/OrderSection.tsx` builds the order with a Wonderland reference.
+- Wonderland artwork lives in `public/brand/`; the browser icon and web manifest live in `public/`.
 
-# Lint
-npm run lint
+## Check and build
 
-# Production build
-npm run build
-
-# Unit test suite
+```sh
 npm run test
+npm run lint
+npm run build
+npm run preview
 ```
 
----
+In a mobile viewport, add a dish and a drink, update their quantities, and verify the WhatsApp draft points to Wonderland without sending it. The production build is written to `dist/`. Use a static host that rewrites client-side routes to `index.html`.
 
-## 📄 License & Ownership
+## Ownership
 
-© Golden Fork — Swahili Cuisine. All rights reserved.
+The repository retains legacy Golden Fork materials. Their existing notice remains: © Golden Fork — Swahili Cuisine. All rights reserved.
